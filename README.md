@@ -24,10 +24,10 @@
 *群聊二维码有效期至 2026 年 11 月 13 日，失效后会更新。*
 
 <p align="center">
-  <img src="assets/images/community/wechat-group-qr.jpg" alt="微信小鸭复刻群二维码" width="320">
+  <img src="assets/images/community/wechat-group-qr.jpg" alt="微信小鸭复刻群 Microduck-S288 二维码" width="320">
 </p>
 
-*微信群：小鸭复刻群。*
+*微信群：小鸭复刻群 Microduck-S288。此二维码在 2026 年 12 月 14 日前有效，失效后会更新。*
 
 
 
