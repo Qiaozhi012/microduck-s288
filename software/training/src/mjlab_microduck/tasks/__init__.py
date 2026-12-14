@@ -24,6 +24,8 @@ from .microduck_standup_env_cfg import make_microduck_standup_env_cfg, Microduck
 from .microduck_velstand_env_cfg import make_microduck_velstand_env_cfg, MicroduckVelStandRlCfg
 from .microduck_sitstand_env_cfg import make_microduck_sitstand_env_cfg, MicroduckSitStandRlCfg
 from .microduck_ground_pick_env_cfg import make_microduck_ground_pick_env_cfg, MicroduckGroundPickRlCfg
+from .microduck_roulade_env_cfg import make_microduck_roulade_env_cfg, MicroduckRouladeRlCfg
+
 
 def _register(name, factory, agent):
     def build(play):
@@ -43,3 +45,4 @@ _register("StandUp", make_microduck_standup_env_cfg, MicroduckStandUpRlCfg)
 _register("VelStand", make_microduck_velstand_env_cfg, MicroduckVelStandRlCfg)
 _register("SitStand", make_microduck_sitstand_env_cfg, MicroduckSitStandRlCfg)
 _register("GroundPick", make_microduck_ground_pick_env_cfg, MicroduckGroundPickRlCfg)
+_register("Roulade", make_microduck_roulade_env_cfg, MicroduckRouladeRlCfg)

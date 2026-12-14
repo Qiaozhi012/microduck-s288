@@ -13,7 +13,14 @@ from mjlab_microduck.tasks.policy_contract import METADATA
 
 
 def test_shared_profile():
-    for name in ("Velocity", "StandUp", "VelStand", "SitStand", "GroundPick"):
+    for name in (
+        "Velocity",
+        "StandUp",
+        "VelStand",
+        "SitStand",
+        "GroundPick",
+        "Roulade",
+    ):
         for play in (False, True):
             cfg = load_env_cfg(f"Mjlab-{name}-Flat-S288-MicroDuck", play=play)
             (motor,) = cfg.scene.entities["robot"].articulation.actuators
@@ -93,3 +100,16 @@ def test_backlash_physical_directions():
             assert axis @ data.xaxis[model.joint(name).id] > 0.999
             assert (np.sign(offset) * axis) @ expected.pop(name) > 0.99
     assert not expected
+
+
+def test_roulade_preserves_trunk_and_servo_speed_costs():
+    for play in (False, True):
+        cfg = load_env_cfg("Mjlab-Roulade-Flat-S288-MicroDuck", play=play)
+        trunk = cfg.rewards["roulade_overspeed"]
+        assert trunk.func is mdp.roulade_overspeed_penalty
+        assert trunk.params["omega_max"] == 7.0
+        assert trunk.weight < 0 and cfg.rewards["servo_overspeed"].weight < 0
+        assert cfg.events["set_roulade_state"].func is mdp.reset_roulade_state
+        assert {"head_ground_contact", "robot_ground_contact"} <= {
+            sensor.name for sensor in cfg.scene.sensors
+        }
