@@ -1,4 +1,4 @@
-"""Fixed flank offsets shared by the calibrated UniRex model."""
+"""UniRex flank offsets expressed in MicroDuck joint coordinates."""
 
 import math
 
@@ -6,13 +6,12 @@ from mjlab.envs.mdp.dr.joint import joint_limits
 from mjlab.managers.event_manager import EventTermCfg
 from mjlab.managers.scene_entity_config import SceneEntityCfg
 
-# Use the flank occupied most often in nominal VelStand, at 1–3 s of the
-# zero-command rollout, with both soles down and the output hinge nearly still.
-# The 2026-12-02 encoder differences have no independent common mechanical zero,
-# so their absolute signs are not used to set these physical limit directions.
+# Preserve the physical direction of the UniRex VelStand offsets. At zero
+# pose, neck_pitch points along -Y here and +Y on UniRex. The other eleven
+# biased hinges have matching axis signs. This is a model-to-model mapping,
+# not a separate measurement of the loaded MicroDuck transmission.
 JOINTS_BY_OFFSET_DEG = {
     -2: (
-        "neck_pitch",
         "head_pitch",
         "left_hip_yaw",
         "left_hip_pitch",
@@ -21,6 +20,7 @@ JOINTS_BY_OFFSET_DEG = {
         "right_hip_roll",
     ),
     2: (
+        "neck_pitch",
         "left_hip_roll",
         "right_hip_yaw",
         "right_hip_pitch",

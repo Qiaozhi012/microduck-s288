@@ -60,3 +60,36 @@ def test_substep_cost_excludes_passive_joints_and_resets():
         mdp.servo_overspeed_substep_cost(env), torch.tensor([2.5, 0.0])
     )
     assert not env._servo_overspeed_accum.any()
+
+
+def test_backlash_physical_directions():
+    """Check signed rotations against UniRex in the zero-pose world frame."""
+    import mujoco
+    import numpy as np
+
+    cfg = load_env_cfg("Mjlab-Velocity-Flat-S288-MicroDuck")
+    model = cfg.scene.entities["robot"].spec_fn().compile()
+    data = mujoco.MjData(model)
+    mujoco.mj_forward(model, data)
+    # Signed dominant axes from the UniRex MJCF after applying flank offsets.
+    expected = {
+        "neck_pitch": (0, -1, 0),
+        "head_pitch": (0, -1, 0),
+        "left_hip_yaw": (0, 0, 1),
+        "right_hip_yaw": (0, 0, -1),
+        "left_hip_roll": (1, 0, 0),
+        "right_hip_roll": (-1, 0, 0),
+        "left_hip_pitch": (0, -1, 0),
+        "right_hip_pitch": (0, -1, 0),
+        "left_knee": (0, 1, 0),
+        "right_knee": (0, 1, 0),
+        "left_ankle": (0, -1, 0),
+        "right_ankle": (0, -1, 0),
+    }
+    for offset, names in JOINTS_BY_OFFSET_DEG.items():
+        for name in names:
+            joint = model.joint(f"passive_{name}_backlash")
+            axis = data.xaxis[joint.id]
+            assert axis @ data.xaxis[model.joint(name).id] > 0.999
+            assert (np.sign(offset) * axis) @ expected.pop(name) > 0.99
+    assert not expected

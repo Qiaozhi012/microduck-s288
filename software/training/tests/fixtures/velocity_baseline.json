@@ -566,7 +566,6 @@
             "geom_names": null,
             "joint_ids": "slice(None, None, None)",
             "joint_names": [
-              "passive_neck_pitch_backlash",
               "passive_head_pitch_backlash",
               "passive_left_hip_yaw_backlash",
               "passive_left_hip_pitch_backlash",
@@ -612,6 +611,7 @@
             "geom_names": null,
             "joint_ids": "slice(None, None, None)",
             "joint_names": [
+              "passive_neck_pitch_backlash",
               "passive_left_hip_roll_backlash",
               "passive_right_hip_yaw_backlash",
               "passive_right_hip_pitch_backlash",
@@ -2893,7 +2893,6 @@
             "geom_names": null,
             "joint_ids": "slice(None, None, None)",
             "joint_names": [
-              "passive_neck_pitch_backlash",
               "passive_head_pitch_backlash",
               "passive_left_hip_yaw_backlash",
               "passive_left_hip_pitch_backlash",
@@ -2939,6 +2938,7 @@
             "geom_names": null,
             "joint_ids": "slice(None, None, None)",
             "joint_names": [
+              "passive_neck_pitch_backlash",
               "passive_left_hip_roll_backlash",
               "passive_right_hip_yaw_backlash",
               "passive_right_hip_pitch_backlash",
