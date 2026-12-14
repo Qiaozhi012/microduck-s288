@@ -1,6 +1,20 @@
-# Microduck S288 Velocity
+# MicroDuck S288
 
-唯一任务：`Mjlab-Velocity-Flat-S288-MicroDuck`。
+| 任务 | Task ID |
+| --- | --- |
+| 速度跟踪 | `Mjlab-Velocity-Flat-S288-MicroDuck` |
+| 跌倒恢复 | `Mjlab-StandUp-Flat-S288-MicroDuck` |
+| 行走与跌倒恢复 | `Mjlab-VelStand-Flat-S288-MicroDuck` |
+| 坐下站立 | `Mjlab-SitStand-Flat-S288-MicroDuck` |
+| GroundPick | `Mjlab-GroundPick-Flat-S288-MicroDuck` |
+
+五项任务的训练与回放共用 S288 U1 Rotor PD + M6，Kp15/Kd45，减速比 288.35，延迟 3–6 个物理步。7.5 V 下输出轴力矩上限为 0.572 N·m，5.852 rad/s 后线性降至 10.9 rad/s 时为零。
+
+启动时按 [UniRex 方向表](src/mjlab_microduck/tasks/biased_backlash.py) 将 12 个被动关节限位平移 ±2°，总行程保持 4°。头部偏航、滚转保留 ±2°。每个物理子步对 14 个主动关节计算 `sum(max(abs(qdot) - 7, 0)^2)`，按控制周期取平均。第 0、500、1000 轮权重分别为 −0.05、−0.1、−0.2。
+
+新配置建议从头训练。已发布的 ONNX 和真机部署仍为 M4/Kd0，复现旧训练请使用 Git 提交 `6be1d8d`。
+
+将示例中的任务 ID 换成上表对应值。
 
 ```bash
 uv sync --locked
@@ -8,8 +22,6 @@ uv run python -m mjlab.scripts.train Mjlab-Velocity-Flat-S288-MicroDuck --env.sc
 uv run python -m mjlab.scripts.train Mjlab-Velocity-Flat-S288-MicroDuck --env.scene.num-envs 4096 --agent.max-iterations 5000
 ```
 
-Hybrid + M4，Kp15/Kd0，固定 ±0.6 Nm，无电气模型。完整说明、play、resume 和归一化 ONNX 导出见[训练教程](../../docs/TRAIN_GUIDE.md)。
-
-执行器复用共享 adapter 的模型编辑、摩擦写入和 DR 方法；`s288_bam_m1.py` 是保留的内部基类，实际注册并执行的是 `S288BamM4Actuator`，不会退化成 M1。
+[训练与回放教程](../../docs/TRAIN_GUIDE.md) · 当前导出脚本仅适用于速度跟踪。
 
 CPU 配置回归：`PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 uv run --with pytest pytest tests/ -q`。

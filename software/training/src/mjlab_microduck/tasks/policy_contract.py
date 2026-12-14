@@ -1,3 +1,39 @@
-"""Strict metadata for the published normalized 61D rotor policy."""
-ACTOR_TERMS = ('base_ang_vel', 'projected_gravity', 'joint_pos', 'joint_vel', 'actions', 'command', 'head_command', 'body_command')
-METADATA = {'s288_observation_contract': 'microduck_s288_velocity_61d_v1', 's288_dynamics_variant': 's288_hybrid_m4', 's288_position_source': 'rotor', 's288_qdot_extra_delay_steps': '0', 's288_kp_sdk': '1.171875e-05', 's288_kd_sdk': '0.0', 's288_kp_wire': '15', 's288_kd_wire': '0', 's288_friction_model': 'm4', 's288_fit_actuator': 's288_hybrid12', 's288_output_torque_limit_nm': '0.6', 's288_torque_limit_voltage_scaling': 'disabled', 's288_voltage_randomization': 'disabled', 's288_electrical_model': 'disabled', 's288_action_filter_mode': 'none', 's288_fit_sha256': '2b149b92cded7e0bde1b5b277f27729637283aa957b59ef3ad9a738bd4c59895', 's288_fit_parameters': '{"actuator": "s288_hybrid12", "alpha": 7.161462116505558, "armature": 0.0008489643786157858, "command_delay": 0.0029063016859105155, "dtheta_stribeck": 0.36395850839225263, "friction_base": 0.019974823838313206, "friction_stribeck": 0.0012358688789385242, "friction_viscous": 0.008643787962279888, "load_friction_base": 0.08667351939800902, "load_friction_stribeck": 0.00914282788837853, "max_torque": 0.4586223946372945, "model": "m4", "q_offset": 0.016557552004307932, "ratio": 1.0}'}
+"""Strict metadata for the M6 velocity normalized 61D rotor policy."""
+
+import hashlib
+import json
+from pathlib import Path
+from ..robot.microduck_constants import MICRODUCK_WALK_ROBOT_CFG
+
+ACTOR_TERMS = (
+    "base_ang_vel",
+    "projected_gravity",
+    "joint_pos",
+    "joint_vel",
+    "actions",
+    "command",
+    "head_command",
+    "body_command",
+)
+
+_cfg = MICRODUCK_WALK_ROBOT_CFG.articulation.actuators[0]
+_fit = Path(_cfg.params_path).read_bytes()
+METADATA = {
+    "s288_observation_contract": "microduck_s288_velocity_61d_v1",
+    "s288_dynamics_variant": "s288_u1_rotor_m6",
+    "s288_position_source": "rotor",
+    "s288_qdot_extra_delay_steps": "0",
+    "s288_kp_sdk": str(_cfg.kp_sdk),
+    "s288_kd_sdk": str(_cfg.kd_sdk),
+    "s288_kp_wire": str(round(_cfg.kp_sdk * 1280000)),
+    "s288_kd_wire": str(round(_cfg.kd_sdk * 128000000)),
+    "s288_friction_model": "m6",
+    "s288_fit_actuator": "s288",
+    "s288_output_torque_limit_nm": str(_cfg.output_torque_limit_nm_12v),
+    "s288_torque_limit_voltage_scaling": "disabled",
+    "s288_voltage_randomization": "disabled",
+    "s288_electrical_model": "disabled",
+    "s288_action_filter_mode": "none",
+    "s288_fit_sha256": hashlib.sha256(_fit).hexdigest(),
+    "s288_fit_parameters": json.dumps(json.loads(_fit), sort_keys=True),
+}

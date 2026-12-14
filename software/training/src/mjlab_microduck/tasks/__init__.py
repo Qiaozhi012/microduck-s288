@@ -17,8 +17,29 @@ from mjlab.tasks.registry import register_mjlab_task
 from .microduck_s288_velocity_env_cfg import (
     TASK_ID, make_microduck_s288_velocity_env_cfg, MicroduckS288VelocityRlCfg,
 )
-register_mjlab_task(
-    task_id=TASK_ID, env_cfg=make_microduck_s288_velocity_env_cfg(),
-    play_env_cfg=make_microduck_s288_velocity_env_cfg(play=True),
-    rl_cfg=MicroduckS288VelocityRlCfg, runner_cls=MicroduckOnPolicyRunner,
-)
+
+from copy import deepcopy
+from dataclasses import replace
+from .microduck_standup_env_cfg import make_microduck_standup_env_cfg, MicroduckStandUpRlCfg
+from .microduck_velstand_env_cfg import make_microduck_velstand_env_cfg, MicroduckVelStandRlCfg
+from .microduck_sitstand_env_cfg import make_microduck_sitstand_env_cfg, MicroduckSitStandRlCfg
+from .microduck_ground_pick_env_cfg import make_microduck_ground_pick_env_cfg, MicroduckGroundPickRlCfg
+
+def _register(name, factory, agent):
+    def build(play):
+        return deepcopy(factory(play=play))
+
+    register_mjlab_task(
+        task_id=f"Mjlab-{name}-Flat-S288-MicroDuck",
+        env_cfg=build(False), play_env_cfg=build(True),
+        rl_cfg=replace(agent, experiment_name=f"microduck_s288_{name.lower()}",
+                       logger="tensorboard"),
+        runner_cls=MicroduckOnPolicyRunner,
+    )
+
+
+_register("Velocity", make_microduck_s288_velocity_env_cfg, MicroduckS288VelocityRlCfg)
+_register("StandUp", make_microduck_standup_env_cfg, MicroduckStandUpRlCfg)
+_register("VelStand", make_microduck_velstand_env_cfg, MicroduckVelStandRlCfg)
+_register("SitStand", make_microduck_sitstand_env_cfg, MicroduckSitStandRlCfg)
+_register("GroundPick", make_microduck_ground_pick_env_cfg, MicroduckGroundPickRlCfg)

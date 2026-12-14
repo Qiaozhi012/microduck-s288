@@ -25,7 +25,7 @@ Off-the-shelf does not mean no mechanical work, tools, printed parts, power supp
 
 ## Published configuration
 
-Original duck head with 15 S288 servos in the complete robot. The V0 M1 BAM / BacklashDR policy trains and controls 14 joints; the additional servo is outside the RL interface.
+Original duck head with 15 S288 servos in the complete robot. The [five training tasks](docs/TRAIN_GUIDE.md) share U1 Rotor PD, M6 friction, biased backlash and a 7 rad/s overspeed cost. The bundled M4 walking policy remains unchanged and controls 14 joints; the additional servo is outside the RL interface.
 
 | Setting | Value |
 | --- | --- |

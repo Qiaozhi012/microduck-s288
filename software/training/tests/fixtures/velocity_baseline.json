@@ -548,6 +548,96 @@
           }
         }
       },
+      "biased_backlash_negative": {
+        "func": "mjlab.envs.mdp.dr.joint.joint_limits",
+        "interval_range_s": null,
+        "is_global_time": false,
+        "min_step_count_between_reset": 0,
+        "mode": "startup",
+        "params": {
+          "asset_cfg": {
+            "actuator_ids": "slice(None, None, None)",
+            "actuator_names": null,
+            "body_ids": "slice(None, None, None)",
+            "body_names": null,
+            "camera_ids": "slice(None, None, None)",
+            "camera_names": null,
+            "geom_ids": "slice(None, None, None)",
+            "geom_names": null,
+            "joint_ids": "slice(None, None, None)",
+            "joint_names": [
+              "passive_neck_pitch_backlash",
+              "passive_head_pitch_backlash",
+              "passive_left_hip_yaw_backlash",
+              "passive_left_hip_pitch_backlash",
+              "passive_left_knee_backlash",
+              "passive_left_ankle_backlash",
+              "passive_right_hip_roll_backlash"
+            ],
+            "light_ids": "slice(None, None, None)",
+            "light_names": null,
+            "material_ids": "slice(None, None, None)",
+            "material_names": null,
+            "name": "robot",
+            "pair_ids": "slice(None, None, None)",
+            "pair_names": null,
+            "preserve_order": false,
+            "site_ids": "slice(None, None, None)",
+            "site_names": null,
+            "tendon_ids": "slice(None, None, None)",
+            "tendon_names": null
+          },
+          "operation": "add",
+          "ranges": [
+            -0.03490658503988659,
+            -0.03490658503988659
+          ]
+        }
+      },
+      "biased_backlash_positive": {
+        "func": "mjlab.envs.mdp.dr.joint.joint_limits",
+        "interval_range_s": null,
+        "is_global_time": false,
+        "min_step_count_between_reset": 0,
+        "mode": "startup",
+        "params": {
+          "asset_cfg": {
+            "actuator_ids": "slice(None, None, None)",
+            "actuator_names": null,
+            "body_ids": "slice(None, None, None)",
+            "body_names": null,
+            "camera_ids": "slice(None, None, None)",
+            "camera_names": null,
+            "geom_ids": "slice(None, None, None)",
+            "geom_names": null,
+            "joint_ids": "slice(None, None, None)",
+            "joint_names": [
+              "passive_left_hip_roll_backlash",
+              "passive_right_hip_yaw_backlash",
+              "passive_right_hip_pitch_backlash",
+              "passive_right_knee_backlash",
+              "passive_right_ankle_backlash"
+            ],
+            "light_ids": "slice(None, None, None)",
+            "light_names": null,
+            "material_ids": "slice(None, None, None)",
+            "material_names": null,
+            "name": "robot",
+            "pair_ids": "slice(None, None, None)",
+            "pair_names": null,
+            "preserve_order": false,
+            "site_ids": "slice(None, None, None)",
+            "site_names": null,
+            "tendon_ids": "slice(None, None, None)",
+            "tendon_names": null
+          },
+          "operation": "add",
+          "ranges": [
+            0.03490658503988659,
+            0.03490658503988659
+          ]
+        }
+      },
       "encoder_bias": {
         "func": "mjlab.envs.mdp.dr.joint.encoder_bias",
         "interval_range_s": null,
@@ -967,6 +1057,14 @@
         "func": "mjlab.envs.mdp.metrics.mean_action_acc",
         "params": {},
         "per_substep": false,
+        "reduce": "mean"
+      },
+      "servo_overspeed_cost": {
+        "func": "mjlab_microduck.tasks.mdp.accumulate_servo_overspeed_substep",
+        "params": {
+          "threshold": 7.0
+        },
+        "per_substep": true,
         "reduce": "mean"
       }
     },
@@ -1782,10 +1880,8 @@
         "weight": -1.0
       },
       "servo_overspeed": {
-        "func": "mjlab_microduck.tasks.mdp.servo_joint_overspeed_l2",
-        "params": {
-          "threshold": 8.0
-        },
+        "func": "mjlab_microduck.tasks.mdp.servo_overspeed_substep_cost",
+        "params": {},
         "weight": -0.05
       },
       "track_angular_velocity": {
@@ -1858,11 +1954,11 @@
                 "frictionloss": null,
                 "gear_ratio": 288.35,
                 "kd_scale_range": null,
-                "kd_sdk": 0.0,
+                "kd_sdk": 3.515625e-07,
                 "kp_scale_range": null,
                 "kp_sdk": 1.171875e-05,
                 "motor_strength_scale_range": null,
-                "output_torque_limit_nm_12v": 0.6,
+                "output_torque_limit_nm_12v": 0.572,
                 "params_path": "FIT_PARAMS",
                 "stiff_frictionloss": true,
                 "target_names_expr": [
@@ -1871,9 +1967,22 @@
                 "torque_limit_scales_with_voltage": false,
                 "torque_response_tau_range_s": null,
                 "torque_response_tau_s": 0.0,
-                "torque_speed_curve": null,
+                "torque_speed_curve": [
+                  [
+                    0.0,
+                    1.0
+                  ],
+                  [
+                    5.852,
+                    1.0
+                  ],
+                  [
+                    10.9,
+                    0.0
+                  ]
+                ],
                 "transmission_type": "TransmissionType.JOINT",
-                "vin": 12.0,
+                "vin": 7.5,
                 "vin_drop_gain_range": null,
                 "vin_min": null,
                 "vin_range": null,
@@ -2222,7 +2331,7 @@
         "max_envs_to_dump": 5,
         "output_dir": "/tmp/mjlab/nan_dumps"
       },
-      "nconmax": 35,
+      "nconmax": 100,
       "njmax": 1500
     },
     "terminations": {
@@ -2282,7 +2391,7 @@
     "body_mass": "f5791b6884a5c4190ad1e19e87d5ccc1b6b67576db0025f97201d35fda2cdda8",
     "body_pos": "deae6e22c64c3a7aa15da8b85d600b874e2cb98feea5f1cb0c005b200f8b1e88",
     "body_quat": "a00843e8f6a7b6d1654e501091c91b447ed0cc75bdd685244a90159c68a704ad",
-    "dof_armature": "d7de5b28af83b715e8784fea0501c5984d9644db328b5ef91606841ae678c750",
+    "dof_armature": "2ba70306d997664b62b69246fef5604d0bea20465a983b9b6bd94701522956a3",
     "dof_damping": "afa75e46fe2b14f47d082bfb2ece9e930a336ba8a2d562d4139261cf45c9570c",
     "geom_conaffinity": "cbc66a80f07e78d1498e5611595c15a41b573ac391594905d6b7784814c1571c",
     "geom_contype": "cbc66a80f07e78d1498e5611595c15a41b573ac391594905d6b7784814c1571c",
@@ -2766,6 +2875,96 @@
           }
         }
       },
+      "biased_backlash_negative": {
+        "func": "mjlab.envs.mdp.dr.joint.joint_limits",
+        "interval_range_s": null,
+        "is_global_time": false,
+        "min_step_count_between_reset": 0,
+        "mode": "startup",
+        "params": {
+          "asset_cfg": {
+            "actuator_ids": "slice(None, None, None)",
+            "actuator_names": null,
+            "body_ids": "slice(None, None, None)",
+            "body_names": null,
+            "camera_ids": "slice(None, None, None)",
+            "camera_names": null,
+            "geom_ids": "slice(None, None, None)",
+            "geom_names": null,
+            "joint_ids": "slice(None, None, None)",
+            "joint_names": [
+              "passive_neck_pitch_backlash",
+              "passive_head_pitch_backlash",
+              "passive_left_hip_yaw_backlash",
+              "passive_left_hip_pitch_backlash",
+              "passive_left_knee_backlash",
+              "passive_left_ankle_backlash",
+              "passive_right_hip_roll_backlash"
+            ],
+            "light_ids": "slice(None, None, None)",
+            "light_names": null,
+            "material_ids": "slice(None, None, None)",
+            "material_names": null,
+            "name": "robot",
+            "pair_ids": "slice(None, None, None)",
+            "pair_names": null,
+            "preserve_order": false,
+            "site_ids": "slice(None, None, None)",
+            "site_names": null,
+            "tendon_ids": "slice(None, None, None)",
+            "tendon_names": null
+          },
+          "operation": "add",
+          "ranges": [
+            -0.03490658503988659,
+            -0.03490658503988659
+          ]
+        }
+      },
+      "biased_backlash_positive": {
+        "func": "mjlab.envs.mdp.dr.joint.joint_limits",
+        "interval_range_s": null,
+        "is_global_time": false,
+        "min_step_count_between_reset": 0,
+        "mode": "startup",
+        "params": {
+          "asset_cfg": {
+            "actuator_ids": "slice(None, None, None)",
+            "actuator_names": null,
+            "body_ids": "slice(None, None, None)",
+            "body_names": null,
+            "camera_ids": "slice(None, None, None)",
+            "camera_names": null,
+            "geom_ids": "slice(None, None, None)",
+            "geom_names": null,
+            "joint_ids": "slice(None, None, None)",
+            "joint_names": [
+              "passive_left_hip_roll_backlash",
+              "passive_right_hip_yaw_backlash",
+              "passive_right_hip_pitch_backlash",
+              "passive_right_knee_backlash",
+              "passive_right_ankle_backlash"
+            ],
+            "light_ids": "slice(None, None, None)",
+            "light_names": null,
+            "material_ids": "slice(None, None, None)",
+            "material_names": null,
+            "name": "robot",
+            "pair_ids": "slice(None, None, None)",
+            "pair_names": null,
+            "preserve_order": false,
+            "site_ids": "slice(None, None, None)",
+            "site_names": null,
+            "tendon_ids": "slice(None, None, None)",
+            "tendon_names": null
+          },
+          "operation": "add",
+          "ranges": [
+            0.03490658503988659,
+            0.03490658503988659
+          ]
+        }
+      },
       "encoder_bias": {
         "func": "mjlab.envs.mdp.dr.joint.encoder_bias",
         "interval_range_s": null,
@@ -3185,6 +3384,14 @@
         "func": "mjlab.envs.mdp.metrics.mean_action_acc",
         "params": {},
         "per_substep": false,
+        "reduce": "mean"
+      },
+      "servo_overspeed_cost": {
+        "func": "mjlab_microduck.tasks.mdp.accumulate_servo_overspeed_substep",
+        "params": {
+          "threshold": 7.0
+        },
+        "per_substep": true,
         "reduce": "mean"
       }
     },
@@ -4000,10 +4207,8 @@
         "weight": -1.0
       },
       "servo_overspeed": {
-        "func": "mjlab_microduck.tasks.mdp.servo_joint_overspeed_l2",
-        "params": {
-          "threshold": 8.0
-        },
+        "func": "mjlab_microduck.tasks.mdp.servo_overspeed_substep_cost",
+        "params": {},
         "weight": -0.05
       },
       "track_angular_velocity": {
@@ -4076,11 +4281,11 @@
                 "frictionloss": null,
                 "gear_ratio": 288.35,
                 "kd_scale_range": null,
-                "kd_sdk": 0.0,
+                "kd_sdk": 3.515625e-07,
                 "kp_scale_range": null,
                 "kp_sdk": 1.171875e-05,
                 "motor_strength_scale_range": null,
-                "output_torque_limit_nm_12v": 0.6,
+                "output_torque_limit_nm_12v": 0.572,
                 "params_path": "FIT_PARAMS",
                 "stiff_frictionloss": true,
                 "target_names_expr": [
@@ -4089,9 +4294,22 @@
                 "torque_limit_scales_with_voltage": false,
                 "torque_response_tau_range_s": null,
                 "torque_response_tau_s": 0.0,
-                "torque_speed_curve": null,
+                "torque_speed_curve": [
+                  [
+                    0.0,
+                    1.0
+                  ],
+                  [
+                    5.852,
+                    1.0
+                  ],
+                  [
+                    10.9,
+                    0.0
+                  ]
+                ],
                 "transmission_type": "TransmissionType.JOINT",
-                "vin": 12.0,
+                "vin": 7.5,
                 "vin_drop_gain_range": null,
                 "vin_min": null,
                 "vin_range": null,
@@ -4440,7 +4658,7 @@
         "max_envs_to_dump": 5,
         "output_dir": "/tmp/mjlab/nan_dumps"
       },
-      "nconmax": 35,
+      "nconmax": 100,
       "njmax": 1500
     },
     "terminations": {

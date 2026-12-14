@@ -41,7 +41,7 @@ mcroduck整机使用 **15 个 S288**。其中左右腿各 5 个、颈部和头�
 
 ## 当前软件版本
 
-训练任务：`Mjlab-Velocity-Flat-S288-MicroDuck`。本版为已测试的 Hybrid + M4、Kp15/Kd0 行走基线，配套 `model_4999` 导出的归一化 ONNX。旧版训练任务和部署策略已从当前代码树移除。
+训练支持速度跟踪、跌倒恢复、VelStand、坐下站立和 GroundPick。五个任务共用 U1 Rotor PD + M6、Kp15/Kd45、偏置背隙和 7 rad/s 超速惩罚。见[训练教程](docs/TRAIN_GUIDE.md)。仓库配套的 `model_4999` ONNX 和真机部署仍对应原 Hybrid + M4、Kp15/Kd0 行走基线。
 
 ## 代码与模型直达
 
@@ -52,7 +52,7 @@ mcroduck整机使用 **15 个 S288**。其中左右腿各 5 个、颈部和头�
 | Raspberry Pi 部署代码 | [部署代码](software/deployment/) · [键盘控制入口](software/deployment/teleop/scripts/deploy_microduck_s288_velocity.py) · [部署教程](docs/07-deployment.md) |
 | 预训练 ONNX | [S288 行走策略](software/deployment/teleop/scripts/models/microduck_s288_velocity.onnx) · [来源和哈希](policies/manifest.yaml) |
 
-当前行走训练使用 M4；其余 BAM 模型供对比参考。
+当前五项训练使用 M6；其余 BAM 模型供对比参考。
 
 ## 获取代码
 

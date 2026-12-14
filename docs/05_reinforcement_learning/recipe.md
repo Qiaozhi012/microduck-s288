@@ -1,6 +1,6 @@
-# 成功行走版本的奖励与课程
+# M6 速度跟踪的奖励与课程
 
-对应 `Mjlab-Velocity-Flat-S288-MicroDuck`；完整冻结配置在 `software/training/tests/fixtures/velocity_baseline.json`。这是实际成功版本的配方，包含用户要求的调整，并非未经修改的上游默认奖励。
+对应 `Mjlab-Velocity-Flat-S288-MicroDuck`；完整冻结配置在 `software/training/tests/fixtures/velocity_baseline.json`。主动关节超过 7 rad/s 的速度差按平方累计，在控制周期内取物理子步均值。
 
 | reward | 初始 weight | function |
 | --- | ---: | --- |
@@ -18,7 +18,7 @@
 | leg_limit_proximity | -10.0 | `joint_pos_limit_proximity` |
 | pose | 1.0 | `variable_posture` |
 | self_collisions | -1.0 | `self_collision_cost` |
-| servo_overspeed | -0.05 | `servo_joint_overspeed_l2` |
+| servo_overspeed | -0.05 | `servo_overspeed_substep_cost` |
 | track_angular_velocity | 2.0 | `track_angular_velocity` |
 | track_linear_velocity | 2.0 | `track_linear_velocity` |
 | upright | 2.0 | `upright` |

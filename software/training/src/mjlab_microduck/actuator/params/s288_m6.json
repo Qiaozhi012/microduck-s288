@@ -1,0 +1,28 @@
+{
+  "ratio": 1.0,
+  "armature": 0.000810910184303166,
+  "q_offset": 0.0,
+  "command_delay": 0.0,
+  "friction_base": 0.021840604512440777,
+  "friction_stribeck": 0.002060943152467671,
+  "load_friction_motor": 0.10327832884729446,
+  "load_friction_external": 0.09459841900540124,
+  "load_friction_motor_stribeck": 6.459983052238032e-07,
+  "load_friction_external_stribeck": 1.9019402881592631e-06,
+  "load_friction_motor_quad": 0.007565602000169691,
+  "load_friction_external_quad": 0.00436224989662401,
+  "dtheta_stribeck": 0.6599174738940241,
+  "alpha": 9.997300097372003,
+  "friction_viscous": 0.007779984776642737,
+  "model": "m6",
+  "actuator": "s288",
+  "max_torque": 0.572,
+  "gear_ratio": 288.35,
+  "vin": 7.5,
+  "U1": {
+    "X1": 5.852,
+    "X2": 10.9,
+    "Y1": 0.572,
+    "Y2": 0.572
+  }
+}

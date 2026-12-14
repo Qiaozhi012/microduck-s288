@@ -1,0 +1,62 @@
+"""Shared profile checks for training and playback."""
+
+import math
+from types import SimpleNamespace
+
+import torch
+from mjlab.tasks.registry import load_env_cfg
+
+from mjlab_microduck.actuator.s288_bam_m6 import S288BamM6ActuatorCfg
+from mjlab_microduck.tasks import mdp
+from mjlab_microduck.tasks.biased_backlash import JOINTS_BY_OFFSET_DEG
+from mjlab_microduck.tasks.policy_contract import METADATA
+
+
+def test_shared_profile():
+    for name in ("Velocity", "StandUp", "VelStand", "SitStand", "GroundPick"):
+        for play in (False, True):
+            cfg = load_env_cfg(f"Mjlab-{name}-Flat-S288-MicroDuck", play=play)
+            (motor,) = cfg.scene.entities["robot"].articulation.actuators
+            assert isinstance(motor, S288BamM6ActuatorCfg)
+            assert (motor.kp_sdk, motor.kd_sdk) == (15 / 1280000, 45 / 128000000)
+            assert (motor.vin, motor.gear_ratio) == (7.5, 288.35)
+            assert (motor.delay_min_lag, motor.delay_max_lag) == (3, 6)
+            assert motor.output_torque_limit_nm_12v == 0.572
+            assert not motor.torque_limit_scales_with_voltage
+            assert motor.torque_speed_curve == ((0, 1), (5.852, 1), (10.9, 0))
+            for offset, names in JOINTS_BY_OFFSET_DEG.items():
+                side = "negative" if offset < 0 else "positive"
+                event = cfg.events[f"biased_backlash_{side}"]
+                assert event.mode == "startup"
+                assert event.params["ranges"] == (math.radians(offset),) * 2
+                assert event.params["asset_cfg"].joint_names == tuple(
+                    f"passive_{name}_backlash" for name in names
+                )
+            metric = cfg.metrics["servo_overspeed_cost"]
+            assert metric.per_substep and metric.params == {"threshold": 7.0}
+            assert (
+                cfg.rewards["servo_overspeed"].func is mdp.servo_overspeed_substep_cost
+            )
+            stages = cfg.curriculum["servo_overspeed_weight"].params["weight_stages"]
+            assert [(s["step"], s["weight"]) for s in stages] == [
+                (0, -0.05),
+                (12000, -0.1),
+                (24000, -0.2),
+            ]
+    assert METADATA["s288_kd_wire"] == "45"
+    assert METADATA["s288_friction_model"] == "m6"
+
+
+def test_substep_cost_excludes_passive_joints_and_resets():
+    velocity = torch.tensor([[8.0, 100.0, -9.0], [7.0, 100.0, -7.0]])
+    robot = SimpleNamespace(
+        data=SimpleNamespace(joint_vel=velocity), find_joints=lambda expr: ([0, 2], [])
+    )
+    env = SimpleNamespace(scene={"robot": robot}, cfg=SimpleNamespace(decimation=2))
+    mdp.accumulate_servo_overspeed_substep(env, 7.0)
+    velocity.zero_()
+    mdp.accumulate_servo_overspeed_substep(env, 7.0)
+    torch.testing.assert_close(
+        mdp.servo_overspeed_substep_cost(env), torch.tensor([2.5, 0.0])
+    )
+    assert not env._servo_overspeed_accum.any()
