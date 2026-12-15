@@ -27,7 +27,7 @@
   <img src="assets/images/community/wechat-group-qr.jpg" alt="微信小鸭复刻群 Microduck-S288 二维码" width="320">
 </p>
 
-*微信群：小鸭复刻群 Microduck-S288。此二维码在 2026 年 12 月 14 日前有效，失效后会更新。*
+*微信群：小鸭复刻群 Microduck-S288。此二维码在 2026 年 12 月 22 日前有效，失效后会更新。*
 
 
 
